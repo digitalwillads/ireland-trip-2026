@@ -190,9 +190,14 @@
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 13px;
-    padding: 16px 17px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
   }
   .card.hidden { display: none; }
+  .card-img { height: 158px; background: var(--green-soft); flex-shrink: 0; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-img-ph { display: flex; align-items: center; justify-content: center; font-size: 58px;
+    background: linear-gradient(135deg, #e7f1ec, #d6e6de); }
+  .card-body { padding: 15px 16px; display: flex; flex-direction: column; flex: 1; }
   .card .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .card h3 { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.3; }
   .card h3 a { color: var(--ink); text-decoration: none; border-bottom: 1.5px solid transparent; }
@@ -221,9 +226,12 @@
   .hikes h2 { font-size: 26px; font-weight: 800; border-bottom: 2px solid var(--green); padding-bottom: 8px; margin: 0; }
   .hike-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 13px; margin-top: 18px; }
   .hike {
-    background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 15px 16px;
-    box-shadow: var(--shadow); border-left: 5px solid var(--green);
+    background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+    box-shadow: var(--shadow); border-left: 5px solid var(--green); overflow: hidden;
   }
+  .hike-img { height: 150px; flex-shrink: 0; }
+  .hike-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hike-body { padding: 14px 16px; }
   .hike.easy { border-left-color: #4f9e6f; }
   .hike.mod { border-left-color: #c79a2c; }
   .hike.hard { border-left-color: #b65454; }
@@ -659,72 +667,72 @@ const REGIONS = [
       pending: "Self check-in by lockbox. Listing flags 'rare find, usually booked,' so lock these dates early. ~25-min walk (or one Luas hop) to the Grafton St / Temple Bar core."
     },
     items: [
-      { name:"Trinity College Old Library &amp; The Long Room", tags:["history","quirky"], must:true,
+      { name:"Trinity College Old Library &amp; The Long Room", img:"images/trinity-long-room.jpg", tags:["history","quirky"], must:true,
         why:"The 65-metre barrel-vaulted Long Room — marble busts, the 15th-c. Brian Boru harp (Ireland's national symbol), and the Book of Kells, a 1,200-year-old illuminated gospel. One of your must-sees.",
         note:"BOOK AHEAD — timed tickets sell out days in advance in summer. Buy online; early slots are calmest.",
         transit:"Walk — Trinity is dead-centre, by all DART/Luas lines.",
         url:"https://www.atlasobscura.com/places/the-long-room-library-dublin-ireland" },
-      { name:"Kilmainham Gaol", tags:["history"], must:true,
+      { name:"Kilmainham Gaol", img:"images/kilmainham-gaol.jpg", tags:["history"], must:true,
         why:"The most powerful single site in Dublin. 1796–1924 prison where the leaders of the 1916 Easter Rising were held and executed. Guided tour only.",
         note:"BOOK WEEKS AHEAD — OPW guided tours sell out fastest of anything in the city.",
         transit:"Luas Red Line to Suir Road, or bus 13/40 — ~15 min west of centre.",
         url:"https://www.kilmainhamgaolmuseum.ie/" },
-      { name:"National Museum of Ireland — Archaeology", tags:["history"],
+      { name:"National Museum of Ireland — Archaeology", img:"images/national-museum.jpg", tags:["history"],
         why:"Iron-Age bog bodies, the Tara Brooch, the Ardagh Chalice, and Celtic &amp; Viking gold. World-class, and completely free.",
         note:"FREE · closed Mondays · ~10:00–17:00. Allow 1.5–2 hrs.",
         transit:"Walk — Kildare St, beside the government buildings.",
         url:"https://www.museum.ie/en-IE/Museums/Archaeology" },
-      { name:"Dublin Castle", tags:["history"],
+      { name:"Dublin Castle", img:"images/dublin-castle.jpg", tags:["history"],
         why:"From a Viking settlement and the medieval Record Tower to centuries of British rule. The State Apartments and underground Viking excavations are the highlights.",
         note:"Self-guided or guided (guided adds the Viking dig). Open daily ~09:45–17:45.",
         transit:"Walk — central, off Dame St.",
         url:"https://www.dublincastle.ie/" },
-      { name:"St Michan's Church — the Mummies", tags:["history","quirky"],
+      { name:"St Michan's Church — the Mummies", img:"images/st-michans.jpg", tags:["history","quirky"],
         why:"A crypt of naturally mummified bodies, including an 800-year-old figure nicknamed 'The Crusader.' Bram Stoker reputedly visited before writing Dracula.",
         note:"Crypt by guided tour only, limited hours — check the day's schedule.",
         transit:"Walk or Luas Red Line to Four Courts — just north of the river.",
         url:"https://www.stmichans.com/" },
-      { name:"Christ Church Cathedral &amp; the Crypt", tags:["history"],
+      { name:"Christ Church Cathedral &amp; the Crypt", img:"images/christ-church.jpg", tags:["history"],
         why:"Viking-founded, Norman-rebuilt (1191). The vast medieval crypt holds 'Tom &amp; Jerry' — a mummified cat and rat found inside the organ pipes.",
         note:"Combined ticket with Dublinia next door is good value. Open daily.",
         transit:"Walk — central, by Dublin Castle.",
         url:"https://christchurchcathedral.ie/" },
-      { name:"St Patrick's Cathedral", tags:["history"],
+      { name:"St Patrick's Cathedral", img:"images/st-patricks.jpg", tags:["history"],
         why:"Ireland's largest church (1220). Jonathan Swift, author of Gulliver's Travels, was Dean here and is buried inside.",
         note:"Open daily; reduced hours Sunday for services.",
         transit:"Walk — ~10 min south of Christ Church.",
         url:"https://www.stpatrickscathedral.ie/" },
-      { name:"GPO Museum — Witness History", tags:["history"],
+      { name:"GPO Museum — Witness History", img:"images/gpo.jpg", tags:["history"],
         why:"The General Post Office was HQ of the 1916 Rising; the columns still carry bullet marks. The museum makes the Rising click into place.",
         note:"Pairs naturally with Kilmainham Gaol thematically.",
         transit:"Walk — O'Connell St, with a Luas stop right at the door.",
         url:"https://www.gpomuseum.ie/" },
-      { name:"Glasnevin Cemetery + Tower Tour", tags:["history","quirky"],
+      { name:"Glasnevin Cemetery + Tower Tour", img:"images/glasnevin.jpg", tags:["history","quirky"],
         why:"Ireland's national cemetery — Michael Collins, Daniel O'Connell's crypt beneath a round tower you can climb for city views. Surprisingly gripping guided tours.",
         note:"Guided tour recommended; tower climb is a separate ticket.",
         transit:"Bus 140 or the hop-on tour — ~20 min north of centre.",
         url:"https://www.dctrust.ie/" },
-      { name:"Marsh's Library", tags:["history","quirky"],
+      { name:"Marsh's Library", img:"images/marshs-library.jpg", tags:["history","quirky"],
         why:"Ireland's first public library (1707), unchanged for 300 years — dark-oak stalls and wired 'cages' where readers were once locked in with rare books.",
         note:"Closed Sun/Tue. A 20-minute gem.",
         transit:"Walk — right beside St Patrick's Cathedral.",
         url:"https://www.marshlibrary.ie/" },
-      { name:"The Hungry Tree", tags:["quirky"], must:true,
+      { name:"The Hungry Tree", img:"images/hungry-tree.jpg", tags:["quirky"], must:true,
         why:"An 80-year-old London plane tree slowly swallowing a cast-iron bench, in the lawns of King's Inns, Ireland's oldest law school. One of your must-sees.",
         note:"FREE · open daylight hours; 5-minute stop.",
         transit:"~20-min walk N of centre, or Luas Green Line to Dominick.",
         url:"https://www.atlasobscura.com/places/the-hungry-tree-dublin-ireland" },
-      { name:"'Why Go Bald' Neon Sign", tags:["quirky"], must:true,
+      { name:"'Why Go Bald' Neon Sign", img:"images/why-go-bald.jpg", tags:["quirky"], must:true,
         why:"A 9-foot 1962 neon man who frowns when bald and beams when hairy, cycling every few seconds. Bono's favourite Dublin landmark. One of your must-sees.",
         note:"FREE · best after dark when it's lit. On the way to dinner downtown.",
         transit:"Walk — Dame Lane, off South Great George's St, central.",
         url:"https://www.atlasobscura.com/places/why-go-bald-sign" },
-      { name:"Iveagh Gardens — the 'Secret Garden'", tags:["quirky","scenic"],
+      { name:"Iveagh Gardens — the 'Secret Garden'", img:"images/iveagh-gardens.jpg", tags:["quirky","scenic"],
         why:"A hidden formal garden with a maze, rosarium, cascade waterfall and fountains — and almost no crowds, unlike St Stephen's Green nearby.",
         note:"FREE · entrance is easy to miss off Clonmel St. Lovely afternoon breather.",
         transit:"Walk — just behind St Stephen's Green.",
         url:"https://www.visitdublin.com/things-to-do/iveagh-gardens" },
-      { name:"Museum of Curiosities", tags:["quirky"],
+      { name:"Museum of Curiosities", img:"images/museum-curiosities.jpg", tags:["quirky"],
         why:"A genuinely strange cabinet of oddities — two-headed cow, taxidermy, Victorian medical devices, haunted dolls. Started life as a Twitter account.",
         note:"Small and offbeat; check current hours/booking before going.",
         transit:"Walk / short bus — confirm exact location when you book.",
@@ -734,27 +742,27 @@ const REGIONS = [
         note:"FREE · quick photo stop if you're staying southside.",
         transit:"DART or bus to Ballsbridge — likely walkable from a southside hotel.",
         url:"https://www.atlasobscura.com/places/the-dodder-rhino" },
-      { name:"Howth Cliff Walk", tags:["scenic"],
+      { name:"Howth Cliff Walk", img:"images/howth.jpg", tags:["scenic"],
         why:"A breezy coastal headland: sea cliffs, the Baily Lighthouse, gorse and heather, and a working fishing village to return to. The easiest 'real' hike near the city.",
         note:"Gentle 'Green' loop is the easy option — see Hikes. GF seafood in the village (separate-fryer fish &amp; chips).",
         transit:"DART direct to Howth, ~25 min from the city centre. Easiest day trip of all.",
         url:"https://aramblingunicorn.com/howth-cliff-walk-exploring-the-green-route-loop/" },
-      { name:"Phoenix Park", tags:["scenic"],
+      { name:"Phoenix Park", img:"images/phoenix-park.jpg", tags:["scenic"],
         why:"One of Europe's largest enclosed city parks — wild fallow deer roam free, plus the Papal Cross and broad tree-lined avenues.",
         note:"FREE · rent bikes at the Parkgate entrance. Easy for all ages.",
         transit:"Luas Red Line to Heuston + short walk, or bus 26.",
         url:"https://phoenixpark.ie/" },
-      { name:"Cornucopia", tags:["food"],
+      { name:"Cornucopia", img:"images/cornucopia.jpg", tags:["food"],
         why:"Long-running wholefood restaurant with a rotating menu heavy on clearly-labelled gluten-free dishes. A safe, calm daily fallback for Mom.",
         note:"GLUTEN-FREE FRIENDLY · allergens labelled (Irish law requires it).",
         transit:"Walk — Wicklow St, central.",
         url:"https://www.cornucopia.ie/" },
-      { name:"Beshoff Bros", tags:["food"],
+      { name:"Beshoff Bros", img:"images/beshoff.jpg", tags:["food"],
         why:"Fish &amp; chips with a dedicated separate fryer for gluten-free batter — even scampi can be done GF, almost unheard of.",
         note:"GLUTEN-FREE FRIENDLY (separate fryer).",
         transit:"Walk (city branch) or DART to Howth for the seaside one.",
         url:"https://www.beshoffbros.com/" },
-      { name:"The Cake Café (via The Last Bookshop)", tags:["food","quirky"],
+      { name:"The Cake Café (via The Last Bookshop)", img:"images/cake-cafe.jpg", tags:["food","quirky"],
         why:"A hidden courtyard café reached through a bookshop on Camden St, baking fresh gluten-free cakes daily (flourless chocolate, almond polenta).",
         note:"GLUTEN-FREE BAKES · part of the fun is finding it.",
         transit:"Walk — off Camden St, ~10 min south of centre.",
@@ -765,17 +773,17 @@ const REGIONS = [
     id: "glendalough", name: "Glendalough Day Trip", when: "Tue Jul 7 · from Dublin",
     note: "An hour south of Dublin in the Wicklow Mountains: a 6th-century monastic ruin in a glacial valley with two lakes. There's no train — the car-free way is St Kevin's Bus, which leaves St Stephen's Green North at 11:00 daily (~1h20, €23 return, cash, no booking — just show up). Check the afternoon return time so you don't miss the last bus.",
     items: [
-      { name:"Glendalough Monastic City", tags:["history"],
+      { name:"Glendalough Monastic City", img:"images/glendalough-monastic.jpg", tags:["history"],
         why:"St Kevin's 6th-century monastery: a near-complete 30m round tower, a roofless cathedral, and St Kevin's Kitchen church. One of Ireland's most atmospheric early-Christian sites.",
         note:"FREE to wander the ruins · small paid exhibition at the Visitor Centre. Flat, easy ground.",
         transit:"St Kevin's Bus drops you at the Visitor Centre — ruins are a short flat walk.",
         url:"https://www.glendalough.ie/" },
-      { name:"The Spinc &amp; Glenealo Valley (White Route)", tags:["scenic"],
+      { name:"The Spinc &amp; Glenealo Valley (White Route)", img:"images/spinc.jpg", tags:["scenic"],
         why:"The signature hike: a boardwalk high along the cliff above the Upper Lake, past Poulanass Waterfall and the old Miner's Village, with the best valley views in Wicklow.",
         note:"STRENUOUS · 9 km loop, ~3.5 hrs, exposed — see Hikes. Boots + layers.",
         transit:"On foot from the St Kevin's Bus drop-off (trailheads start at the lakes).",
         url:"https://www.theirishroadtrip.com/the-spinc-glendalough/" },
-      { name:"Lakeside / Green Road Walk", tags:["scenic"],
+      { name:"Lakeside / Green Road Walk", img:"images/glendalough-lakeside.jpg", tags:["scenic"],
         why:"The gentle alternative — a flat lakeshore stroll to the Upper Lake. All the scenery, none of the climb. Good for Mom &amp; Dad while others tackle the Spinc.",
         note:"EASY · flat, well-surfaced, ~1 hr return at an easy pace.",
         transit:"On foot from the bus drop-off.",
@@ -793,42 +801,42 @@ const REGIONS = [
       pending: "Two things to confirm with the host before booking: (1) the listing sleeps 2 / 1 bed — ask about a 3rd guest on the living-room couch (you offered to take it); (2) it is booked from the 12th, so these exact nights (in by the 9th, out the 12th) are the only window."
     },
     items: [
-      { name:"Galway City Walking Tour", tags:["history"],
+      { name:"Galway City Walking Tour", img:"images/galway-walking.jpg", tags:["history"],
         why:"The right way to start: the Latin Quarter's medieval lanes, the Spanish Arch, Lynch's Castle and the old city walls in one easy loop. Sets the city in context.",
         note:"~2 hrs, flat. Book a guided tour or self-guide. Bookable same-day.",
         transit:"Walk — starts in the city centre by the train station.",
         url:"https://www.galwaywalkingtours.com/" },
-      { name:"St Nicholas' Collegiate Church", tags:["history"],
+      { name:"St Nicholas' Collegiate Church", img:"images/st-nicholas-galway.jpg", tags:["history"],
         why:"The largest medieval parish church still in use in Ireland (1320). Christopher Columbus is said to have prayed here in 1477.",
         note:"FREE (donation) · Saturday market outside.",
         transit:"Walk — central.",
         url:"https://www.stnicholas.ie/" },
-      { name:"Galway City Museum", tags:["history"],
+      { name:"Galway City Museum", img:"images/galway-museum.jpg", tags:["history"],
         why:"A free, well-done museum on the city's medieval and maritime past — the old city walls, the Claddagh fishing village, and Galway hooker sailboats. A good rainy-afternoon stop.",
         note:"FREE · by the Spanish Arch. Closed Mondays.",
         transit:"Walk — at the Spanish Arch, central.",
         url:"https://www.galwaycitymuseum.ie/" },
-      { name:"Cliffs of Moher &amp; The Burren", tags:["scenic","history"], must:true,
+      { name:"Cliffs of Moher &amp; The Burren", img:"images/cliffs-moher.jpg", tags:["scenic","history"], must:true,
         why:"Ireland's most famous sea cliffs (214 m) plus the Burren's lunar limestone — and the Poulnabrone dolmen, a 5,800-year-old portal tomb older than the pyramids. The standout western day.",
         note:"Cliffs visitor centre: BOOK timed tickets online (cheaper + skips the queue).",
         transit:"Direct Bus Éireann 350 (Galway–Doolin–Cliffs), up to 10/day in summer, ~€20 return. Or a coach tour to add the Burren stops.",
         url:"https://www.cliffsofmoher.ie/" },
-      { name:"Connemara &amp; Kylemore Abbey", tags:["history","scenic"], must:true,
+      { name:"Connemara &amp; Kylemore Abbey", img:"images/kylemore.jpg", tags:["history","scenic"], must:true,
         why:"A neo-Gothic castle-abbey mirrored in a lake, with Victorian walled gardens and a working Benedictine community, set among the bogs and mountains of Connemara. The day Diamond Hill hikers can branch off.",
         note:"BOOK the coach tour + Kylemore tickets ahead in summer.",
         transit:"Guided coach day-tour from Galway (Lally / Wild Atlantic Way), ~10:00–17:30 — the easy car-free way through Connemara.",
         url:"https://www.kylemoreabbey.com/" },
-      { name:"Aran Islands — Inis Mór &amp; Dún Aonghasa", tags:["history","scenic"],
+      { name:"Aran Islands — Inis Mór &amp; Dún Aonghasa", img:"images/aran-dun-aonghasa.jpg", tags:["history","scenic"],
         why:"A prehistoric stone fort perched on a 100 m cliff edge, Irish-speaking island life, stone walls and bikes. With three nights, a very doable full day and a real highlight.",
         note:"Pick this OR Connemara for your second day-trip. Book the ferry ahead; check sea conditions.",
         transit:"Coach + ferry combo from Galway (operators bundle the bus to Rossaveal + the ferry to Inis Mór).",
         url:"https://www.aranislands.ie/" },
-      { name:"Salthill Promenade", tags:["scenic"],
+      { name:"Salthill Promenade", img:"images/salthill.jpg", tags:["scenic"],
         why:"A breezy seaside walk along Galway Bay with views to the Burren hills across the water — the locals' tradition is to 'kick the wall' at the far end before turning back. An easy evening stroll.",
         note:"FREE · flat, ~30–40 min each way. Lovely at sunset.",
         transit:"~30-min walk from the centre along the bay, or a short local bus.",
         url:"https://www.galwaytourism.ie/salthill/" },
-      { name:"McCambridge's of Galway", tags:["food"],
+      { name:"McCambridge's of Galway", img:"images/mccambridges.jpg", tags:["food"],
         why:"Beloved deli &amp; restaurant with a strong reputation for clearly-marked gluten-free options on Shop St — easy, central lunch for Mom.",
         note:"GLUTEN-FREE FRIENDLY · also check Find Me Gluten Free for current Galway spots.",
         transit:"Walk — Shop St, central.",
@@ -850,19 +858,19 @@ const REGIONS = [
 ];
 
 const HIKES = [
-  { level:"Easy", cls:"easy", name:"Glendalough Lakeside / Green Road", loc:"Wicklow (day trip)", stat:"Flat · ~1 hr return",
+  { level:"Easy", cls:"easy", name:"Glendalough Lakeside / Green Road", img:"images/glendalough-lakeside.jpg", loc:"Wicklow (day trip)", stat:"Flat · ~1 hr return",
     why:"A level lakeshore walk past the monastic ruins. All the valley scenery without the climb — the gentlest option of the trip.",
     tr:"St Kevin's Bus from St Stephen's Green (11:00 daily), then on foot.",
     url:"https://walkingholidayireland.com/blog/glendalough-walks-guide" },
-  { level:"Easy–Moderate", cls:"easy", name:"Howth Cliff Walk (Green Loop)", loc:"Dublin", stat:"~6 km · ~2.5 hrs · gentle 160 m ascent",
+  { level:"Easy–Moderate", cls:"easy", name:"Howth Cliff Walk (Green Loop)", img:"images/howth.jpg", loc:"Dublin", stat:"~6 km · ~2.5 hrs · gentle 160 m ascent",
     why:"A coastal headland loop past the Baily Lighthouse with sea views the whole way, starting and ending in a fishing village. The easiest 'real' hike near the city.",
     tr:"DART direct to Howth, ~25 min — no car or tour needed.",
     url:"https://aramblingunicorn.com/howth-cliff-walk-exploring-the-green-route-loop/" },
-  { level:"Moderate", cls:"mod", name:"Diamond Hill", loc:"Connemara NP (from Galway)", stat:"6 km upper loop · ~2 hrs · 442 m",
+  { level:"Moderate", cls:"mod", name:"Diamond Hill", img:"images/hike-diamond-hill.jpg", loc:"Connemara NP (from Galway)", stat:"6 km upper loop · ~2 hrs · 442 m",
     why:"A well-built boardwalk-and-gravel trail with views over Kylemore valley and the Twelve Bens. You can stop at the lower loop (45 min) if legs say so. The trip's proper summit hike now.",
     tr:"Via a Connemara coach tour that stops at the National Park (Letterfrack), or a car — no simple direct bus.", nocar:true,
     url:"https://paulpassingthrough.com/your-guide-to-hiking-connemaras-diamond-hill/" },
-  { level:"Strenuous", cls:"hard", name:"Glendalough Spinc (White Route)", loc:"Wicklow (day trip)", stat:"9 km loop · ~3.5 hrs · 400 m, exposed",
+  { level:"Strenuous", cls:"hard", name:"Glendalough Spinc (White Route)", img:"images/spinc.jpg", loc:"Wicklow (day trip)", stat:"9 km loop · ~3.5 hrs · 400 m, exposed",
     why:"Steep climb past Poulanass Waterfall onto a high cliff-edge boardwalk above the Upper Lake. Spectacular, but graded strenuous and exposed — boots and good weather only. The toughest on offer.",
     tr:"St Kevin's Bus from St Stephen's Green, then on foot from the lakes.",
     url:"https://www.theirishroadtrip.com/the-spinc-glendalough/" }
@@ -876,16 +884,23 @@ function cardHTML(it){
   const noteTxt = it.note.replace(/(BOOK[^·]*·?)/,'<span class="book">$1</span>');
   const trCls = it.nocar ? "transit nocar" : "transit rail";
   const trIc = it.nocar ? "🚗" : "🚆";
+  const phIcon = /rhino/i.test(it.name) ? "🦏" : "📍";
+  const imgHTML = it.img
+    ? `<div class="card-img"><img loading="lazy" src="${it.img}" alt="${it.name.replace(/&amp;/g,'and').replace(/"/g,'')}"></div>`
+    : `<div class="card-img card-img-ph">${phIcon}</div>`;
   return `
     <div class="card" data-tags="${it.tags.join(' ')}">
-      <div class="top">
-        <h3><a href="${it.url}" target="_blank" rel="noopener">${it.name}</a></h3>
-        ${must}
+      ${imgHTML}
+      <div class="card-body">
+        <div class="top">
+          <h3><a href="${it.url}" target="_blank" rel="noopener">${it.name}</a></h3>
+          ${must}
+        </div>
+        <div class="tags">${tags}</div>
+        <p class="why">${it.why}</p>
+        <div class="note"><span class="ic">ℹ️</span><span>${noteTxt}</span></div>
+        <div class="${trCls}"><span class="ic">${trIc}</span><span>${it.transit}</span></div>
       </div>
-      <div class="tags">${tags}</div>
-      <p class="why">${it.why}</p>
-      <div class="note"><span class="ic">ℹ️</span><span>${noteTxt}</span></div>
-      <div class="${trCls}"><span class="ic">${trIc}</span><span>${it.transit}</span></div>
     </div>`;
 }
 
@@ -925,12 +940,15 @@ function render(){
       <div class="hike-grid">
         ${HIKES.map(h => `
           <div class="hike ${h.cls}" data-city="${HIKE_CITY[h.name] || 'all'}">
-            <div class="lvl">${h.level}</div>
-            <h3><a href="${h.url}" target="_blank" rel="noopener">${h.name}</a></h3>
-            <div class="loc">📍 ${h.loc}</div>
-            <div class="stat">${h.stat}</div>
-            <p>${h.why}</p>
-            <div class="tr ${h.nocar ? 'nocar' : ''}">${h.nocar ? '🚗' : '🚆'} ${h.tr}</div>
+            ${h.img ? `<div class="hike-img"><img loading="lazy" src="${h.img}" alt="${h.name}"></div>` : ""}
+            <div class="hike-body">
+              <div class="lvl">${h.level}</div>
+              <h3><a href="${h.url}" target="_blank" rel="noopener">${h.name}</a></h3>
+              <div class="loc">📍 ${h.loc}</div>
+              <div class="stat">${h.stat}</div>
+              <p>${h.why}</p>
+              <div class="tr ${h.nocar ? 'nocar' : ''}">${h.nocar ? '🚗' : '🚆'} ${h.tr}</div>
+            </div>
           </div>`).join("")}
       </div>
     </section>`;
